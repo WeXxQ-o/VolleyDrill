@@ -11,7 +11,7 @@ export function calculateDurationByPhase(items = []) {
   }
 
   for (const item of items) {
-    const phaseKey = item.phase in totals ? item.phase : 'hlavna'
+    const phaseKey = item.phase in totals ? item.phase : 'main'
     totals[phaseKey] += Number(item.duration) || 0
   }
 
@@ -41,12 +41,12 @@ export function calculateAverageIntensity(items = [], drillsById = {}) {
 
   const average = weightedSum / totalMinutes
   if (average < 1.5) {
-    return 'nizka'
+    return 'low'
   }
   if (average < 2.5) {
-    return 'stredna'
+    return 'medium'
   }
-  return 'vysoka'
+  return 'high'
 }
 
 export function moveItemInList(items, fromIndex, toIndex) {
@@ -71,13 +71,13 @@ export function validateTrainingSession(session) {
   const title = (session?.title ?? '').trim()
 
   if (title.length < 3) {
-    errors.title = 'Názov tréningu musí mať aspoň 3 znaky.'
+    errors.title = 'Session title must be at least 3 characters long.'
   }
   if (!session?.date) {
-    errors.date = 'Vyber dátum tréningu.'
+    errors.date = 'Please select a session date.'
   }
   if (!Array.isArray(session?.items) || session.items.length === 0) {
-    errors.items = 'Pridaj do tréningu aspoň jedno cvičenie.'
+    errors.items = 'Add at least one drill to the training session.'
   }
 
   return {

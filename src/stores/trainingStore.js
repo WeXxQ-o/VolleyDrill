@@ -52,11 +52,11 @@ export const useTrainingStore = defineStore('training', () => {
     [...sessions.value].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')),
   )
 
-  function addDrillToDraft(drill, phase = 'hlavna') {
+  function addDrillToDraft(drill, phase = 'main') {
     if (!drill?.id) {
       return
     }
-    const defaultPhase = drill.category === 'rozcvicka' ? 'rozcvicka' : phase
+    const defaultPhase = drill.category === 'warmup' ? 'warmup' : phase
     draft.value.items.push({
       itemId: createItemId(),
       drillId: drill.id,
@@ -138,7 +138,7 @@ export const useTrainingStore = defineStore('training', () => {
     }
     const copy = {
       id: `session-${Date.now()}`,
-      title: `${found.title} (kópia)`,
+      title: `${found.title} (copy)`,
       date: new Date().toISOString().slice(0, 10),
       notes: found.notes ?? '',
       items: found.items.map((item) => ({ ...item, itemId: createItemId() })),

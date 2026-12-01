@@ -6,7 +6,7 @@ export function loadFromStorage(key, fallbackValue) {
     }
     return JSON.parse(raw)
   } catch (error) {
-    console.warn(`Nepodarilo sa načítať kľúč "${key}" z localStorage:`, error)
+    console.warn(`Failed to load key "${key}" from localStorage:`, error)
     return fallbackValue
   }
 }
@@ -16,7 +16,7 @@ export function saveToStorage(key, value) {
     window.localStorage.setItem(key, JSON.stringify(value))
     return true
   } catch (error) {
-    console.warn(`Nepodarilo sa uložiť kľúč "${key}" do localStorage:`, error)
+    console.warn(`Failed to save key "${key}" to localStorage:`, error)
     return false
   }
 }
@@ -26,7 +26,7 @@ export function removeFromStorage(key) {
     window.localStorage.removeItem(key)
     return true
   } catch (error) {
-    console.warn(`Nepodarilo sa odstrániť kľúč "${key}" z localStorage:`, error)
+    console.warn(`Failed to remove key "${key}" from localStorage:`, error)
     return false
   }
 }

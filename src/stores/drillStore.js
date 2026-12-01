@@ -44,7 +44,7 @@ export const useDrillStore = defineStore('drills', () => {
   function updateDrill(id, drillInput) {
     const index = customDrills.value.findIndex((drill) => drill.id === id)
     if (index === -1) {
-      return { ok: false, errors: { form: 'Upraviť možno iba vlastné cvičenie.' } }
+      return { ok: false, errors: { form: 'Only custom drills can be edited.' } }
     }
 
     const validation = validateDrill(drillInput)

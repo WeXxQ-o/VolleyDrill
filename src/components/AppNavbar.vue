@@ -14,14 +14,14 @@ defineProps({
     <div class="navbar-inner container">
       <RouterLink to="/" class="brand">VolleyDrill</RouterLink>
 
-      <nav class="nav-links" aria-label="Hlavná navigácia">
-        <RouterLink to="/">Domov</RouterLink>
-        <RouterLink to="/drills">Cvičenia</RouterLink>
+      <nav class="nav-links" aria-label="Main navigation">
+        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/drills">Drills</RouterLink>
         <RouterLink to="/planner">
-          Plánovač
+          Planner
           <span v-if="draftCount > 0" class="badge">{{ draftCount }}</span>
         </RouterLink>
-        <RouterLink to="/sessions">Tréningy</RouterLink>
+        <RouterLink to="/sessions">Sessions</RouterLink>
       </nav>
     </div>
   </header>

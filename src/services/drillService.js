@@ -48,25 +48,25 @@ export function validateDrill(drillInput) {
   const minPlayers = Number(drillInput?.minPlayers)
 
   if (title.length < 3) {
-    errors.title = 'Názov cvičenia musí mať aspoň 3 znaky.'
+    errors.title = 'Drill title must be at least 3 characters long.'
   }
   if (!drillInput?.category) {
-    errors.category = 'Vyber kategóriu cvičenia.'
+    errors.category = 'Please select a drill category.'
   }
   if (!drillInput?.level) {
-    errors.level = 'Vyber úroveň obtiažnosti.'
+    errors.level = 'Please select a skill level.'
   }
   if (!drillInput?.intensity) {
-    errors.intensity = 'Vyber intenzitu cvičenia.'
+    errors.intensity = 'Please select an intensity level.'
   }
   if (!Number.isFinite(duration) || duration < 1 || duration > 180) {
-    errors.duration = 'Trvanie musí byť medzi 1 a 180 minútami.'
+    errors.duration = 'Duration must be between 1 and 180 minutes.'
   }
   if (!Number.isFinite(minPlayers) || minPlayers < 1 || minPlayers > 24) {
-    errors.minPlayers = 'Počet hráčov musí byť medzi 1 a 24.'
+    errors.minPlayers = 'Minimum players must be between 1 and 24.'
   }
   if (description.length < 10) {
-    errors.description = 'Popis musí mať aspoň 10 znakov.'
+    errors.description = 'Description must be at least 10 characters long.'
   }
 
   return {
