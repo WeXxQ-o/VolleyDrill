@@ -39,15 +39,11 @@ function handleCreateDrill(drillInput) {
 <template>
   <section class="drills-page">
     <div class="page-header">
-      <div>
-        <h1>Drill Library</h1>
-        <p class="page-subtitle">
-          Showing {{ filteredDrills.length }} of {{ drillStore.totalCount }} drills
-        </p>
-      </div>
-      <button type="button" class="btn btn-primary" @click="showForm = !showForm">
-        {{ showForm ? 'Close Form' : '+ Add Custom Drill' }}
-      </button>
+      <h1>Drill Library</h1>
+      <p class="page-subtitle">
+        Showing {{ filteredDrills.length }} of {{ drillStore.totalCount }} drills
+      </p>
+      <button @click="showForm = true" class="btn btn-primary">Add Drill</button>
     </div>
 
     <DrillFilterBar
@@ -62,6 +58,7 @@ function handleCreateDrill(drillInput) {
       @submit="handleCreateDrill"
       @cancel="showForm = false"
     />
+
     <div v-if="filteredDrills.length === 0" class="card no-drills">
       <p>No drills match your search and filter criteria.</p>
     </div>
@@ -81,14 +78,6 @@ function handleCreateDrill(drillInput) {
 .drills-page {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
   gap: 1rem;
 }
 

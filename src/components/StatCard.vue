@@ -16,11 +16,13 @@ defineProps({
 </script>
 
 <template>
-  <article class="card stat-card">
-    <p class="stat-label">{{ title }}</p>
-    <p class="stat-value">{{ value }}</p>
-    <p v-if="hint" class="stat-hint">{{ hint }}</p>
-  </article>
+  <div>
+    <article class="card stat-card">
+      <p class="stat-label">{{ title }}</p>
+      <p class="stat-value">{{ value }}</p>
+      <p v-if="hint" class="stat-hint">{{ hint }}</p>
+    </article>
+  </div>
 </template>
 
 <style scoped>
@@ -28,31 +30,29 @@ defineProps({
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  background-color: var(--color-surface);
-  transition: box-shadow 0.2s ease;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
 }
-
 .stat-card:hover {
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-
 .stat-label {
-  margin: 0 0 0.25rem;
   font-size: 0.875rem;
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
 }
-
 .stat-value {
-  margin: 0 0 0.25rem;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text);
+  margin-bottom: 0.25rem;
 }
-
 .stat-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--color-muted);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 </style>
