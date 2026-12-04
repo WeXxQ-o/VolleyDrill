@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import DrillForm from '@/components/DrillForm.vue'
 import { DRILL_CATEGORIES, DRILL_INTENSITIES, DRILL_LEVELS } from '@/data/drillsData'
@@ -23,6 +23,13 @@ const feedbackMessage = ref('')
 let feedbackTimer = null
 
 const drill = computed(() => drillStore.getDrillById(props.id))
+
+watch(
+  () => props.id,
+  () => {
+    isEditing.value = false
+  },
+)
 
 function handleAddToPlan() {
   if (!drill.value) {
