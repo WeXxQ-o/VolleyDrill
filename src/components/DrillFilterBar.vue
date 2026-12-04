@@ -15,28 +15,34 @@ function resetFilters() {
 </script>
 
 <template>
-  <div class="drill-filter-bar">
-    <input v-model="search" type="text" placeholder="Search drills..." class="filter-input" />
-    <select v-model="category" class="filter-select">
+  <section class="drill-filter-bar" aria-label="Filter drills">
+    <input
+      v-model="search"
+      type="search"
+      placeholder="Search drills..."
+      aria-label="Search drills"
+      class="filter-input"
+    />
+    <select v-model="category" aria-label="Filter by category" class="filter-select">
       <option value="">All Categories</option>
       <option v-for="option in DRILL_CATEGORIES" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
-    <select v-model="level" class="filter-select">
+    <select v-model="level" aria-label="Filter by level" class="filter-select">
       <option value="">All Levels</option>
       <option v-for="option in DRILL_LEVELS" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
-    <select v-model="intensity" class="filter-select">
+    <select v-model="intensity" aria-label="Filter by intensity" class="filter-select">
       <option value="">All Intensities</option>
       <option v-for="option in DRILL_INTENSITIES" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
     <button type="button" class="btn btn-secondary" @click="resetFilters">Reset Filters</button>
-  </div>
+  </section>
 </template>
 
 <style scoped>

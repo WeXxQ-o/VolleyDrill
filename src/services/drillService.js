@@ -94,3 +94,23 @@ export function getOptionLabel(options, value) {
   const match = options.find((option) => option.value === value)
   return match ? match.label : value
 }
+
+export function getDrillOrFallback(drillsById, drillId) {
+  const existing = drillsById?.[drillId]
+  if (existing) {
+    return existing
+  }
+  return {
+    id: drillId,
+    title: 'Deleted drill',
+    category: '',
+    level: '',
+    intensity: 'medium',
+    duration: 0,
+    minPlayers: 0,
+    equipment: [],
+    description: '',
+    isCustom: false,
+    isDeleted: true,
+  }
+}

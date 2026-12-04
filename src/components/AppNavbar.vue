@@ -1,5 +1,5 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 
 defineProps({
   draftCount: {
@@ -7,6 +7,8 @@ defineProps({
     default: 0,
   },
 })
+
+const route = useRoute()
 </script>
 
 <template>
@@ -16,7 +18,9 @@ defineProps({
 
       <nav class="nav-links" aria-label="Main navigation">
         <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/drills">Drills</RouterLink>
+        <RouterLink to="/drills" :class="{ 'is-active': route.path.startsWith('/drills') }">
+          Drills
+        </RouterLink>
         <RouterLink to="/planner">
           Planner
           <span v-if="draftCount > 0" class="badge">{{ draftCount }}</span>
@@ -70,7 +74,8 @@ defineProps({
   border-bottom-color: rgba(255, 255, 255, 0.5);
 }
 
-.nav-links a.router-link-exact-active {
+.nav-links a.router-link-exact-active,
+.nav-links a.is-active {
   font-weight: 700;
   border-bottom-color: var(--color-accent);
 }
