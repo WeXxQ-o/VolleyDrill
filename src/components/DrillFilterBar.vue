@@ -21,27 +21,27 @@ function resetFilters() {
       type="search"
       placeholder="Search drills..."
       aria-label="Search drills"
-      class="filter-input"
+      class="field-input filter-search"
     />
-    <select v-model="category" aria-label="Filter by category" class="filter-select">
-      <option value="">All Categories</option>
+    <select v-model="category" aria-label="Filter by category" class="field-input filter-select">
+      <option value="">All categories</option>
       <option v-for="option in DRILL_CATEGORIES" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
-    <select v-model="level" aria-label="Filter by level" class="filter-select">
-      <option value="">All Levels</option>
+    <select v-model="level" aria-label="Filter by level" class="field-input filter-select">
+      <option value="">All levels</option>
       <option v-for="option in DRILL_LEVELS" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
-    <select v-model="intensity" aria-label="Filter by intensity" class="filter-select">
-      <option value="">All Intensities</option>
+    <select v-model="intensity" aria-label="Filter by intensity" class="field-input filter-select">
+      <option value="">All intensities</option>
       <option v-for="option in DRILL_INTENSITIES" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>
     </select>
-    <button type="button" class="btn btn-secondary" @click="resetFilters">Reset Filters</button>
+    <button type="button" class="btn btn-secondary" @click="resetFilters">Reset</button>
   </section>
 </template>
 
@@ -50,21 +50,19 @@ function resetFilters() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 1.25rem;
 }
 
-.filter-input,
+.filter-search {
+  flex: 1 1 220px;
+}
+
 .filter-select {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  flex: 0 1 175px;
 }
 
-.filter-input {
-  flex: 1;
-  min-width: 220px;
+@media (max-width: 640px) {
+  .filter-select {
+    flex: 1 1 100%;
+  }
 }
 </style>

@@ -63,22 +63,22 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="detail-page">
-    <RouterLink to="/drills" class="back-link">← Back to Drill Library</RouterLink>
+    <RouterLink to="/drills" class="back-link">Back to drill library</RouterLink>
 
-    <p v-if="feedbackMessage" class="feedback-toast" role="status">
+    <p v-if="feedbackMessage" class="status-notice" role="status" aria-live="polite">
       {{ feedbackMessage }}
     </p>
 
-    <div v-if="!drill" class="card">
+    <div v-if="!drill" class="card missing-card">
       <h1>Drill not found</h1>
       <p>The drill you are looking for does not exist or has been deleted.</p>
-      <RouterLink to="/drills" class="btn btn-primary">Go to Drill Library</RouterLink>
+      <RouterLink to="/drills" class="btn btn-primary">Go to drill library</RouterLink>
     </div>
 
     <DrillForm
       v-else-if="isEditing"
       :initial-drill="drill"
-      submit-label="Save Changes"
+      submit-label="Save changes"
       @submit="handleUpdate"
       @cancel="isEditing = false"
     />
@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
         <span class="tag">{{ getOptionLabel(DRILL_CATEGORIES, drill.category) }}</span>
         <span class="tag">{{ getOptionLabel(DRILL_LEVELS, drill.level) }}</span>
         <span class="tag">{{ getOptionLabel(DRILL_INTENSITIES, drill.intensity) }}</span>
-        <span v-if="drill.isCustom" class="tag tag-custom">Custom</span>
+        <span v-if="drill.isCustom" class="tag tag-accent">Custom</span>
       </div>
 
       <h1>{{ drill.title }}</h1>
@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
           <dd>{{ drill.duration }} min</dd>
         </div>
         <div>
-          <dt>Minimum Players</dt>
+          <dt>Minimum players</dt>
           <dd>{{ drill.minPlayers }}</dd>
         </div>
         <div>
@@ -111,13 +111,13 @@ onBeforeUnmount(() => {
 
       <div class="actions">
         <button type="button" class="btn btn-primary" @click="handleAddToPlan">
-          + Add to Planner
+          Add to planner
         </button>
         <template v-if="drill.isCustom">
           <button type="button" class="btn btn-secondary" @click="isEditing = true">
-            Edit Drill
+            Edit drill
           </button>
-          <button type="button" class="btn btn-danger" @click="handleDelete">Delete Drill</button>
+          <button type="button" class="btn btn-danger" @click="handleDelete">Delete drill</button>
         </template>
       </div>
     </article>
@@ -128,66 +128,93 @@ onBeforeUnmount(() => {
 .detail-page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
+
 .back-link {
-  text-decoration: none;
+  align-self: flex-start;
   color: var(--color-primary);
+  font-size: 0.875rem;
   font-weight: 500;
+  text-decoration: none;
 }
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.missing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.missing-card h1,
+.missing-card p {
+  margin: 0;
+}
+
+.missing-card p {
+  color: var(--color-muted);
+}
+
 .detail-card {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
+
+.detail-card h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 .drill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
-.tag {
-  background-color: #f1f5f9;
-  color: var(--color-text);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.tag-custom {
-  background-color: #dbeafe;
-  color: #1e40af;
-}
+
 .description {
   margin: 0;
   color: var(--color-muted);
+  max-width: 65ch;
 }
+
 .specs {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem 2rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
 }
+
+.specs div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
 .specs dt {
-  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--color-muted);
 }
+
 .specs dd {
   margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.feedback-toast {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 50;
-  margin: 0;
-  padding: 0.75rem 1.1rem;
-  border-radius: var(--radius);
-  background-color: var(--color-text);
-  color: #fff;
-  font-weight: 500;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  gap: 0.6rem;
+  padding-top: 0.25rem;
 }
 </style>

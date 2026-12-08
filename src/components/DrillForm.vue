@@ -10,7 +10,7 @@ const props = defineProps({
   },
   submitLabel: {
     type: String,
-    default: 'Save Drill',
+    default: 'Save drill',
   },
 })
 
@@ -41,79 +41,140 @@ function handleSubmit() {
   emit('submit', { ...form })
 }
 </script>
+
 <template>
   <form class="card drill-form" novalidate @submit.prevent="handleSubmit">
     <div class="form-group">
-      <label for="title">Drill Title</label>
-      <input id="title" v-model="form.title" type="text" placeholder="e.g. Target Serving Ladder" />
-      <span v-if="errors.title" class="error">{{ errors.title }}</span>
+      <label for="drill-title">Drill title</label>
+      <input
+        id="drill-title"
+        v-model="form.title"
+        type="text"
+        class="field-input"
+        placeholder="e.g. Target Serving Ladder"
+        :aria-invalid="Boolean(errors.title)"
+        :aria-describedby="errors.title ? 'drill-title-error' : undefined"
+      />
+      <span v-if="errors.title" id="drill-title-error" class="error-text">{{ errors.title }}</span>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label for="category">Category</label>
-        <select id="category" v-model="form.category">
+        <label for="drill-category">Category</label>
+        <select
+          id="drill-category"
+          v-model="form.category"
+          class="field-input"
+          :aria-invalid="Boolean(errors.category)"
+          :aria-describedby="errors.category ? 'drill-category-error' : undefined"
+        >
           <option v-for="option in DRILL_CATEGORIES" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
         </select>
-        <span v-if="errors.category" class="error">{{ errors.category }}</span>
+        <span v-if="errors.category" id="drill-category-error" class="error-text">
+          {{ errors.category }}
+        </span>
       </div>
 
       <div class="form-group">
-        <label for="level">Level</label>
-        <select id="level" v-model="form.level">
+        <label for="drill-level">Level</label>
+        <select
+          id="drill-level"
+          v-model="form.level"
+          class="field-input"
+          :aria-invalid="Boolean(errors.level)"
+          :aria-describedby="errors.level ? 'drill-level-error' : undefined"
+        >
           <option v-for="option in DRILL_LEVELS" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
         </select>
-        <span v-if="errors.level" class="error">{{ errors.level }}</span>
+        <span v-if="errors.level" id="drill-level-error" class="error-text">
+          {{ errors.level }}
+        </span>
       </div>
 
       <div class="form-group">
-        <label for="intensity">Intensity</label>
-        <select id="intensity" v-model="form.intensity">
+        <label for="drill-intensity">Intensity</label>
+        <select
+          id="drill-intensity"
+          v-model="form.intensity"
+          class="field-input"
+          :aria-invalid="Boolean(errors.intensity)"
+          :aria-describedby="errors.intensity ? 'drill-intensity-error' : undefined"
+        >
           <option v-for="option in DRILL_INTENSITIES" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
         </select>
-        <span v-if="errors.intensity" class="error">{{ errors.intensity }}</span>
+        <span v-if="errors.intensity" id="drill-intensity-error" class="error-text">
+          {{ errors.intensity }}
+        </span>
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label for="duration">Duration (minutes)</label>
-        <input id="duration" v-model.number="form.duration" type="number" min="1" max="180" />
-        <span v-if="errors.duration" class="error">{{ errors.duration }}</span>
-      </div>
-
-      <div class="form-group">
-        <label for="minPlayers">Minimum Players</label>
-        <input id="minPlayers" v-model.number="form.minPlayers" type="number" min="1" max="24" />
-        <span v-if="errors.minPlayers" class="error">{{ errors.minPlayers }}</span>
-      </div>
-
-      <div class="form-group">
-        <label for="equipment">Equipment (comma-separated)</label>
+        <label for="drill-duration">Duration (minutes)</label>
         <input
-          id="equipment"
+          id="drill-duration"
+          v-model.number="form.duration"
+          type="number"
+          min="1"
+          max="180"
+          class="field-input"
+          :aria-invalid="Boolean(errors.duration)"
+          :aria-describedby="errors.duration ? 'drill-duration-error' : undefined"
+        />
+        <span v-if="errors.duration" id="drill-duration-error" class="error-text">
+          {{ errors.duration }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="drill-min-players">Minimum players</label>
+        <input
+          id="drill-min-players"
+          v-model.number="form.minPlayers"
+          type="number"
+          min="1"
+          max="24"
+          class="field-input"
+          :aria-invalid="Boolean(errors.minPlayers)"
+          :aria-describedby="errors.minPlayers ? 'drill-min-players-error' : undefined"
+        />
+        <span v-if="errors.minPlayers" id="drill-min-players-error" class="error-text">
+          {{ errors.minPlayers }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="drill-equipment">Equipment (comma-separated)</label>
+        <input
+          id="drill-equipment"
           v-model="form.equipment"
           type="text"
+          class="field-input"
           placeholder="balls, net, cones"
         />
       </div>
     </div>
 
     <div class="form-group">
-      <label for="description">Description</label>
+      <label for="drill-description">Description</label>
       <textarea
-        id="description"
+        id="drill-description"
         v-model="form.description"
         rows="3"
+        class="field-input"
         placeholder="Describe setup, coaching cues, and drill goal..."
+        :aria-invalid="Boolean(errors.description)"
+        :aria-describedby="errors.description ? 'drill-description-error' : undefined"
       ></textarea>
-      <span v-if="errors.description" class="error">{{ errors.description }}</span>
+      <span v-if="errors.description" id="drill-description-error" class="error-text">
+        {{ errors.description }}
+      </span>
     </div>
 
     <div class="form-actions">
@@ -139,37 +200,24 @@ function handleSubmit() {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .form-group label {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text);
-  font: inherit;
 }
 
 .form-group textarea {
   resize: vertical;
+  min-height: 84px;
 }
 
 .form-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-}
-
-.error {
-  color: var(--color-danger);
-  font-size: 0.85rem;
+  padding-top: 0.25rem;
 }
 </style>

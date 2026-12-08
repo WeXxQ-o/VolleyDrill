@@ -57,17 +57,17 @@ onBeforeUnmount(() => {
   <section class="drills-page">
     <div class="page-header">
       <div>
-        <h1>Drill Library</h1>
+        <h1>Drill library</h1>
         <p class="page-subtitle">
           Showing {{ filteredDrills.length }} of {{ drillStore.totalCount }} drills
         </p>
       </div>
       <button type="button" class="btn btn-primary" @click="showForm = !showForm">
-        {{ showForm ? 'Close Form' : '+ Add Custom Drill' }}
+        {{ showForm ? 'Close form' : 'Add custom drill' }}
       </button>
     </div>
 
-    <p v-if="feedbackMessage" class="feedback-toast" role="status">
+    <p v-if="feedbackMessage" class="status-notice" role="status" aria-live="polite">
       {{ feedbackMessage }}
     </p>
 
@@ -80,13 +80,13 @@ onBeforeUnmount(() => {
 
     <DrillForm
       v-if="showForm"
-      submit-label="Add Drill"
+      submit-label="Add drill"
       @submit="handleCreateDrill"
       @cancel="showForm = false"
     />
 
     <div v-if="filteredDrills.length === 0" class="card no-drills">
-      <p>No drills match your search and filter criteria.</p>
+      <p>No drills match your current filters.</p>
     </div>
 
     <div v-else class="drills-grid">
@@ -104,38 +104,7 @@ onBeforeUnmount(() => {
 .drills-page {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.page-header h1 {
-  margin: 0 0 0.25rem;
-}
-
-.page-subtitle {
-  margin: 0;
-  color: var(--color-muted);
-}
-
-.feedback-toast {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 50;
-  margin: 0;
-  padding: 0.75rem 1.1rem;
-  border-radius: var(--radius);
-  background-color: var(--color-text);
-  color: #fff;
-  font-weight: 500;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  gap: 1.25rem;
 }
 
 .drills-grid {
@@ -145,8 +114,10 @@ onBeforeUnmount(() => {
 }
 
 .no-drills {
-  text-align: center;
-  font-style: italic;
   color: var(--color-muted);
+}
+
+.no-drills p {
+  margin: 0;
 }
 </style>

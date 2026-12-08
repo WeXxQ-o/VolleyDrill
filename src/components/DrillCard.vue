@@ -18,13 +18,16 @@ const emit = defineEmits(['add-to-plan'])
     <div class="drill-tags">
       <span class="tag">{{ getOptionLabel(DRILL_CATEGORIES, drill.category) }}</span>
       <span class="tag">{{ getOptionLabel(DRILL_LEVELS, drill.level) }}</span>
-      <span class="tag tag-intensity" :class="`intensity-${drill.intensity}`">
-        {{ getOptionLabel(DRILL_INTENSITIES, drill.intensity) }}
-      </span>
-      <span v-if="drill.isCustom" class="tag tag-custom">Custom</span>
+      <span class="tag">{{ getOptionLabel(DRILL_INTENSITIES, drill.intensity) }}</span>
+      <span v-if="drill.isCustom" class="tag tag-accent">Custom</span>
     </div>
 
-    <h3 class="drill-title">{{ drill.title }}</h3>
+    <h2 class="drill-title">
+      <RouterLink :to="{ name: 'drill-detail', params: { id: drill.id } }">
+        {{ drill.title }}
+      </RouterLink>
+    </h2>
+
     <p class="drill-description">{{ drill.description }}</p>
 
     <div class="drill-meta">
@@ -40,7 +43,7 @@ const emit = defineEmits(['add-to-plan'])
         Details
       </RouterLink>
       <button type="button" class="btn btn-primary" @click="emit('add-to-plan', drill)">
-        + Add to Planner
+        Add to planner
       </button>
     </div>
   </article>
@@ -51,12 +54,6 @@ const emit = defineEmits(['add-to-plan'])
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  background-color: var(--color-surface);
-  transition: box-shadow 0.2s ease;
-}
-
-.drill-card:hover {
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
 .drill-tags {
@@ -67,21 +64,33 @@ const emit = defineEmits(['add-to-plan'])
 
 .drill-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.drill-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.drill-title a:hover {
+  color: var(--color-primary);
 }
 
 .drill-description {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 .drill-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.875rem;
+  gap: 0.4rem 1.15rem;
+  font-size: 0.8125rem;
   color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .drill-actions {
@@ -89,35 +98,6 @@ const emit = defineEmits(['add-to-plan'])
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: auto;
-  padding-top: 0.25rem;
-}
-
-.tag {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text);
-  background-color: #f1f5f9;
-}
-
-.tag-intensity.intensity-low {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.tag-intensity.intensity-medium {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.tag-intensity.intensity-high {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.tag-custom {
-  background-color: #dbeafe;
-  color: #1e40af;
+  padding-top: 0.35rem;
 }
 </style>
