@@ -25,26 +25,24 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
 </script>
 
 <template>
-  <article class="card item-row">
+  <article class="item-row">
     <div class="item-main">
       <span class="item-order">{{ index + 1 }}.</span>
-      <div>
-        <span v-if="drill.isDeleted" class="deleted-title">{{ drill.title }}</span>
-        <RouterLink
-          v-else
-          :to="{ name: 'drill-detail', params: { id: drill.id } }"
-          class="drill-link"
-        >
-          {{ drill.title }}
-        </RouterLink>
-      </div>
+      <span v-if="drill.isDeleted" class="deleted-title">{{ drill.title }}</span>
+      <RouterLink
+        v-else
+        :to="{ name: 'drill-detail', params: { id: drill.id } }"
+        class="drill-link"
+      >
+        {{ drill.title }}
+      </RouterLink>
     </div>
 
     <div class="item-controls">
       <select
         :value="item.phase"
         aria-label="Training phase"
-        class="control-input"
+        class="field-input phase-select"
         @change="emit('update', { phase: $event.target.value })"
       >
         <option v-for="phase in TRAINING_PHASES" :key="phase.value" :value="phase.value">
@@ -59,7 +57,7 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
           max="180"
           :value="item.duration"
           aria-label="Duration in minutes"
-          class="control-input duration-input"
+          class="field-input duration-input"
           @input="emit('update', { duration: Number($event.target.value) })"
         />
         <span>min</span>
@@ -68,21 +66,21 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
       <div class="order-buttons">
         <button
           type="button"
-          class="btn btn-secondary"
+          class="btn btn-secondary icon-btn"
           :disabled="index === 0"
           aria-label="Move drill up"
           @click="emit('move-up')"
         >
-          ↑
+          Up
         </button>
         <button
           type="button"
-          class="btn btn-secondary"
+          class="btn btn-secondary icon-btn"
           :disabled="index === total - 1"
           aria-label="Move drill down"
           @click="emit('move-down')"
         >
-          ↓
+          Down
         </button>
         <button type="button" class="btn btn-danger" @click="emit('remove')">Remove</button>
       </div>
@@ -98,19 +96,24 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   padding: 0.9rem 1rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 .item-main {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-width: 200px;
+  min-width: 190px;
   flex: 1;
 }
 
 .item-order {
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .drill-link {
@@ -121,7 +124,6 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
 
 .drill-link:hover {
   color: var(--color-primary);
-  text-decoration: underline;
 }
 
 .deleted-title {
@@ -133,16 +135,11 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
-.control-input {
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+.phase-select {
+  width: auto;
 }
 
 .duration-field {
@@ -150,11 +147,12 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
   align-items: center;
   gap: 0.35rem;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .duration-input {
   width: 72px;
+  font-variant-numeric: tabular-nums;
 }
 
 .order-buttons {
@@ -163,8 +161,7 @@ const emit = defineEmits(['move-up', 'move-down', 'update', 'remove'])
   gap: 0.4rem;
 }
 
-.order-buttons button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.icon-btn {
+  padding-inline: 0.65rem;
 }
 </style>

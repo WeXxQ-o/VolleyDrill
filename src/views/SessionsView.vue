@@ -15,6 +15,11 @@ function getIntensityLabel(items) {
   return level ? getOptionLabel(DRILL_INTENSITIES, level) : '—'
 }
 
+function handleNewSession() {
+  trainingStore.clearDraft()
+  router.push({ name: 'planner' })
+}
+
 function handleEdit(sessionId) {
   if (trainingStore.loadSessionIntoDraft(sessionId)) {
     router.push({ name: 'planner' })
@@ -34,21 +39,21 @@ function handleDelete(sessionId) {
   <section class="sessions-page">
     <div class="page-header">
       <div>
-        <h1>Saved Training Sessions</h1>
+        <h1>Saved sessions</h1>
         <p class="page-subtitle">
-          {{ trainingStore.sessionsCount }} saved sessions — view, edit, duplicate, or remove them
+          {{ trainingStore.sessionsCount }} saved practice sheets stored in your browser.
         </p>
       </div>
-      <RouterLink to="/planner" class="btn btn-primary">+ New Session</RouterLink>
+      <button type="button" class="btn btn-primary" @click="handleNewSession">New session</button>
     </div>
 
     <div v-if="trainingStore.sortedSessions.length === 0" class="card empty-state">
       <h2>No saved sessions</h2>
       <p>
-        You haven't saved any training sessions yet. Use the Training Planner to create and save
-        your sessions.
+        You have not saved any practice sessions yet. Build a session in the planner to keep a
+        reusable sheet here.
       </p>
-      <RouterLink to="/planner" class="btn btn-primary">Go to Training Planner</RouterLink>
+      <RouterLink to="/planner" class="btn btn-primary">Open planner</RouterLink>
     </div>
 
     <ul v-else class="sessions-list">
@@ -60,16 +65,17 @@ function handleDelete(sessionId) {
         <div class="session-top">
           <div class="session-info">
             <h2>{{ session.title }}</h2>
-            <p class="session-meta">
-              {{ session.date }} · {{ session.items.length }} drills ·
-              {{ calculateTotalDuration(session.items) }} min · Intensity:
-              {{ getIntensityLabel(session.items) }}
-            </p>
+            <div class="session-meta">
+              <span>{{ session.date }}</span>
+              <span>{{ session.items.length }} drills</span>
+              <span>{{ calculateTotalDuration(session.items) }} min</span>
+              <span>Intensity: {{ getIntensityLabel(session.items) }}</span>
+            </div>
           </div>
 
           <div class="session-controls">
             <button type="button" class="btn btn-primary" @click="handleEdit(session.id)">
-              Edit in Planner
+              Edit in planner
             </button>
             <button type="button" class="btn btn-secondary" @click="handleDuplicate(session.id)">
               Duplicate
@@ -84,7 +90,7 @@ function handleDelete(sessionId) {
 
         <ol class="session-drills">
           <li v-for="item in session.items" :key="item.itemId" class="session-drill-row">
-            <span class="phase-tag">{{ getOptionLabel(TRAINING_PHASES, item.phase) }}</span>
+            <span class="tag">{{ getOptionLabel(TRAINING_PHASES, item.phase) }}</span>
             <span class="drill-name">
               {{ getDrillOrFallback(drillStore.drillsById, item.drillId).title }}
             </span>
@@ -103,23 +109,6 @@ function handleDelete(sessionId) {
   gap: 1.25rem;
 }
 
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.page-header h1 {
-  margin: 0 0 0.25rem;
-}
-
-.page-subtitle {
-  margin: 0;
-  color: var(--color-muted);
-}
-
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -127,13 +116,16 @@ function handleDelete(sessionId) {
   gap: 0.75rem;
 }
 
-.empty-state h2,
-.empty-state p {
+.empty-state h2 {
   margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .empty-state p {
+  margin: 0;
   color: var(--color-muted);
+  max-width: 56ch;
 }
 
 .sessions-list {
@@ -160,14 +152,18 @@ function handleDelete(sessionId) {
 }
 
 .session-info h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.3rem;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .session-meta {
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .session-controls {
@@ -179,33 +175,27 @@ function handleDelete(sessionId) {
 .session-notes {
   margin: 0;
   padding: 0.65rem 0.85rem;
-  background-color: var(--color-bg);
-  border-radius: 8px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   color: var(--color-muted);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 .session-drills {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0.75rem 0 0 1.25rem;
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .session-drill-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.phase-tag {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background-color: #f1f5f9;
-  font-size: 0.78rem;
-  font-weight: 600;
+  gap: 0.5rem 0.75rem;
 }
 
 .drill-name {
@@ -215,6 +205,7 @@ function handleDelete(sessionId) {
 .drill-time {
   margin-left: auto;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 </style>

@@ -52,21 +52,21 @@ function handleClearDraft() {
   <section class="planner-page">
     <div class="page-header">
       <div>
-        <h1>Training Planner</h1>
+        <h1>Training planner</h1>
         <p class="page-subtitle">
           {{
             trainingStore.draft.id
-              ? 'Editing an existing saved session'
-              : 'Build and organize your volleyball training session'
+              ? 'Editing an existing saved session.'
+              : 'Build and organize your volleyball practice session.'
           }}
         </p>
       </div>
-      <RouterLink to="/drills" class="btn btn-secondary">Browse Drill Library</RouterLink>
+      <RouterLink to="/drills" class="btn btn-secondary">Browse drills</RouterLink>
     </div>
 
     <section class="card summary-bar" aria-label="Session summary">
       <div class="summary-stat">
-        <span class="summary-label">Total Duration</span>
+        <span class="summary-label">Total duration</span>
         <strong>{{ trainingStore.draftTotalDuration }} min</strong>
       </div>
       <div class="summary-stat">
@@ -74,7 +74,7 @@ function handleClearDraft() {
         <strong>{{ trainingStore.draftItemsCount }}</strong>
       </div>
       <div class="summary-stat">
-        <span class="summary-label">Avg. Intensity</span>
+        <span class="summary-label">Avg. intensity</span>
         <strong>{{ averageIntensityLabel }}</strong>
       </div>
       <div v-for="phase in TRAINING_PHASES" :key="phase.value" class="summary-stat">
@@ -86,30 +86,45 @@ function handleClearDraft() {
     <form class="card session-meta" novalidate @submit.prevent="handleSaveSession">
       <div class="meta-row">
         <div class="form-group">
-          <label for="session-title">Session Title</label>
+          <label for="session-title">Session title</label>
           <input
             id="session-title"
             v-model="trainingStore.draft.title"
             type="text"
-            placeholder="e.g. Tuesday Practice – Serve Receive & Attack"
+            class="field-input"
+            placeholder="e.g. Tuesday Practice - Serve Receive & Attack"
+            :aria-invalid="Boolean(errors.title)"
+            :aria-describedby="errors.title ? 'session-title-error' : undefined"
           />
-          <span v-if="errors.title" class="error">{{ errors.title }}</span>
+          <span v-if="errors.title" id="session-title-error" class="error-text">
+            {{ errors.title }}
+          </span>
         </div>
 
         <div class="form-group date-group">
           <label for="session-date">Date</label>
-          <input id="session-date" v-model="trainingStore.draft.date" type="date" />
-          <span v-if="errors.date" class="error">{{ errors.date }}</span>
+          <input
+            id="session-date"
+            v-model="trainingStore.draft.date"
+            type="date"
+            class="field-input"
+            :aria-invalid="Boolean(errors.date)"
+            :aria-describedby="errors.date ? 'session-date-error' : undefined"
+          />
+          <span v-if="errors.date" id="session-date-error" class="error-text">
+            {{ errors.date }}
+          </span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="session-notes">Coach Notes (optional)</label>
+        <label for="session-notes">Coach notes (optional)</label>
         <textarea
           id="session-notes"
           v-model="trainingStore.draft.notes"
           rows="2"
-          placeholder="Focus points, player groups, court setup..."
+          class="field-input"
+          placeholder="Focus points, player groups, setup notes..."
         ></textarea>
       </div>
 
@@ -117,7 +132,7 @@ function handleClearDraft() {
         <select
           v-model="selectedDrillId"
           aria-label="Select a drill to add"
-          class="quick-add-select"
+          class="field-input quick-add-select"
         >
           <option value="">Quick add a drill from library...</option>
           <option v-for="drill in drillStore.allDrills" :key="drill.id" :value="drill.id">
@@ -130,15 +145,15 @@ function handleClearDraft() {
           :disabled="!selectedDrillId"
           @click="handleQuickAdd"
         >
-          + Add Drill
+          Add drill
         </button>
       </div>
 
-      <p v-if="errors.items" class="error">{{ errors.items }}</p>
+      <p v-if="errors.items" class="error-text">{{ errors.items }}</p>
 
       <div v-if="trainingStore.draft.items.length === 0" class="empty-draft">
-        <p>Your training plan has no drills yet. Use Quick Add above or pick from the library.</p>
-        <RouterLink to="/drills" class="btn btn-primary">Explore Drills</RouterLink>
+        <p>Your draft has no drills yet. Use Quick add above or pick from the drill library.</p>
+        <RouterLink to="/drills" class="btn btn-primary">Explore drills</RouterLink>
       </div>
 
       <ul v-else class="draft-list">
@@ -158,7 +173,7 @@ function handleClearDraft() {
 
       <div class="draft-actions">
         <button type="submit" class="btn btn-primary">
-          {{ trainingStore.draft.id ? 'Update Session' : 'Save Session' }}
+          {{ trainingStore.draft.id ? 'Update session' : 'Save session' }}
         </button>
         <button
           type="button"
@@ -166,7 +181,7 @@ function handleClearDraft() {
           :disabled="trainingStore.draftItemsCount === 0 && !trainingStore.draft.title"
           @click="handleClearDraft"
         >
-          Clear Draft
+          Clear draft
         </button>
       </div>
     </form>
@@ -180,38 +195,26 @@ function handleClearDraft() {
   gap: 1.25rem;
 }
 
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.page-header h1 {
-  margin: 0 0 0.25rem;
-}
-
-.page-subtitle {
-  margin: 0;
-  color: var(--color-muted);
-}
-
 .summary-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 1rem;
 }
 
 .summary-stat {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.2rem;
 }
 
 .summary-label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--color-muted);
+}
+
+.summary-stat strong {
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .session-meta {
@@ -229,7 +232,7 @@ function handleClearDraft() {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
   flex: 1;
   min-width: 220px;
 }
@@ -240,30 +243,20 @@ function handleClearDraft() {
 }
 
 .form-group label {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.form-group input,
-.form-group textarea,
-.quick-add-select {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .form-group textarea {
   resize: vertical;
+  min-height: 72px;
 }
 
 .quick-add {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  padding-top: 0.5rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--color-border);
 }
 
@@ -276,10 +269,10 @@ function handleClearDraft() {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.85rem;
   padding: 1rem;
   border: 1px dashed var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--color-muted);
 }
 
@@ -300,19 +293,7 @@ function handleClearDraft() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  padding-top: 0.5rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--color-border);
-}
-
-.draft-actions button:disabled,
-.quick-add button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.error {
-  color: var(--color-danger);
-  font-size: 0.85rem;
-  margin: 0;
 }
 </style>
