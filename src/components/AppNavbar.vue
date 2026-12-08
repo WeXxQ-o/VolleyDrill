@@ -8,34 +8,40 @@ defineProps({
   },
 })
 
+const emit = defineEmits(['new-session'])
 const route = useRoute()
 </script>
 
 <template>
   <header class="navbar">
     <div class="navbar-inner container">
-      <RouterLink to="/" class="brand">VolleyDrill</RouterLink>
+      <div class="navbar-left">
+        <RouterLink to="/" class="brand">VolleyDrill</RouterLink>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/drills" :class="{ 'is-active': route.path.startsWith('/drills') }">
-          Drills
-        </RouterLink>
-        <RouterLink to="/planner">
-          Planner
-          <span v-if="draftCount > 0" class="badge">{{ draftCount }}</span>
-        </RouterLink>
-        <RouterLink to="/sessions">Sessions</RouterLink>
-      </nav>
+        <nav class="nav-links" aria-label="Main navigation">
+          <RouterLink to="/" exact-active-class="is-active">Overview</RouterLink>
+          <RouterLink to="/drills" :class="{ 'is-active': route.path.startsWith('/drills') }">
+            Drills
+          </RouterLink>
+          <RouterLink to="/planner" active-class="is-active">
+            Planner
+            <span v-if="draftCount > 0" class="draft-count">{{ draftCount }}</span>
+          </RouterLink>
+          <RouterLink to="/sessions" active-class="is-active">Sessions</RouterLink>
+        </nav>
+      </div>
+
+      <button type="button" class="btn btn-primary" @click="emit('new-session')">
+        New session
+      </button>
     </div>
   </header>
 </template>
 
 <style scoped>
 .navbar {
-  background-color: var(--color-text);
-  color: #fff;
-  padding: 0.9rem 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .navbar-inner {
@@ -43,15 +49,23 @@ const route = useRoute()
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  padding-top: 0;
-  padding-bottom: 0;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
 }
 
 .brand {
-  font-size: 1.4rem;
+  font-size: 1.0625rem;
   font-weight: 700;
-  color: #fff;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -59,34 +73,61 @@ const route = useRoute()
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: 0.25rem;
 }
 
 .nav-links a {
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
-  padding-bottom: 0.15rem;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.2s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-links a:hover {
-  border-bottom-color: rgba(255, 255, 255, 0.5);
-}
-
-.nav-links a.router-link-exact-active,
-.nav-links a.is-active {
-  font-weight: 700;
-  border-bottom-color: var(--color-accent);
-}
-
-.badge {
-  background-color: var(--color-accent);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text);
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  margin-left: 0.4rem;
-  font-size: 0.8rem;
+}
+
+.nav-links a.is-active {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.draft-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-links a.is-active .draft-count {
+  border-color: rgba(245, 158, 11, 0.4);
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+@media (max-width: 640px) {
+  .nav-links a {
+    min-height: 44px;
+  }
 }
 </style>
