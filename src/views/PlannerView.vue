@@ -178,7 +178,7 @@ function handleClearDraft() {
         <button
           type="button"
           class="btn btn-secondary"
-          :disabled="trainingStore.draftItemsCount === 0 && !trainingStore.draft.title"
+          :disabled="!trainingStore.hasUnsavedDraft"
           @click="handleClearDraft"
         >
           Clear draft

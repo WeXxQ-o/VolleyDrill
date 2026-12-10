@@ -42,6 +42,13 @@ export const useTrainingStore = defineStore('training', () => {
 
   const sessionsCount = computed(() => sessions.value.length)
   const draftItemsCount = computed(() => draft.value.items.length)
+  const hasUnsavedDraft = computed(
+    () =>
+      draft.value.items.length > 0 ||
+      Boolean((draft.value.title ?? '').trim()) ||
+      Boolean((draft.value.notes ?? '').trim()) ||
+      draft.value.id !== null,
+  )
   const draftTotalDuration = computed(() => calculateTotalDuration(draft.value.items))
   const draftDurationByPhase = computed(() => calculateDurationByPhase(draft.value.items))
   const draftAverageIntensity = computed(() =>
@@ -161,6 +168,7 @@ export const useTrainingStore = defineStore('training', () => {
     draft,
     sessionsCount,
     draftItemsCount,
+    hasUnsavedDraft,
     draftTotalDuration,
     draftDurationByPhase,
     draftAverageIntensity,

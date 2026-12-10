@@ -16,6 +16,12 @@ function getIntensityLabel(items) {
 }
 
 function handleNewSession() {
+  if (
+    trainingStore.hasUnsavedDraft &&
+    !window.confirm('Start a new session? Your current draft will be cleared.')
+  ) {
+    return
+  }
   trainingStore.clearDraft()
   router.push({ name: 'planner' })
 }
@@ -89,9 +95,15 @@ function handleDelete(sessionId) {
         <p v-if="session.notes" class="session-notes">{{ session.notes }}</p>
 
         <ol class="session-drills">
-          <li v-for="item in session.items" :key="item.itemId" class="session-drill-row">
+          <li v-for="(item, index) in session.items" :key="item.itemId" class="session-drill-row">
+            <span class="row-order">{{ index + 1 }}.</span>
             <span class="tag">{{ getOptionLabel(TRAINING_PHASES, item.phase) }}</span>
-            <span class="drill-name">
+            <span
+              class="drill-name"
+              :class="{
+                'deleted-title': getDrillOrFallback(drillStore.drillsById, item.drillId).isDeleted,
+              }"
+            >
               {{ getDrillOrFallback(drillStore.drillsById, item.drillId).title }}
             </span>
             <span class="drill-time">{{ item.duration }} min</span>
@@ -183,8 +195,9 @@ function handleDelete(sessionId) {
 }
 
 .session-drills {
+  list-style: none;
   margin: 0;
-  padding: 0.75rem 0 0 1.25rem;
+  padding: 0.75rem 0 0;
   border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
@@ -198,8 +211,20 @@ function handleDelete(sessionId) {
   gap: 0.5rem 0.75rem;
 }
 
+.row-order {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .drill-name {
   font-weight: 500;
+}
+
+.deleted-title {
+  color: var(--color-muted);
+  font-style: italic;
 }
 
 .drill-time {

@@ -104,7 +104,7 @@ function getSessionIntensity(items) {
     <section class="summary-section" aria-labelledby="latest-sheets-heading">
       <div class="section-header">
         <div>
-          <h2 id="latest-sheets-heading">Latest practice sheet</h2>
+          <h2 id="latest-sheets-heading">Recent practice sheets</h2>
           <p v-if="recentSessions.length > 1" class="section-subtitle">
             Showing {{ recentSessions.length }} most recent saved sessions
           </p>

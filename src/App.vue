@@ -7,6 +7,12 @@ const router = useRouter()
 const trainingStore = useTrainingStore()
 
 function handleNewSession() {
+  if (
+    trainingStore.hasUnsavedDraft &&
+    !window.confirm('Start a new session? Your current draft will be cleared.')
+  ) {
+    return
+  }
   trainingStore.clearDraft()
   router.push({ name: 'planner' })
 }
