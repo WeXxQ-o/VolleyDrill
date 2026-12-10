@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import DrillForm from '@/components/DrillForm.vue'
 import { DRILL_CATEGORIES, DRILL_INTENSITIES, DRILL_LEVELS } from '@/data/drillsData'
@@ -31,6 +31,12 @@ watch(
   },
 )
 
+watchEffect(() => {
+  document.title = drill.value
+    ? `${drill.value.title} – VolleyDrill`
+    : 'Drill Not Found – VolleyDrill'
+})
+
 function handleAddToPlan() {
   if (!drill.value) {
     return
@@ -51,6 +57,12 @@ function handleUpdate(updatedInput) {
 }
 
 function handleDelete() {
+  if (!drill.value) {
+    return
+  }
+  if (!window.confirm(`Delete custom drill "${drill.value.title}"?`)) {
+    return
+  }
   if (drillStore.deleteDrill(props.id)) {
     router.push({ name: 'drills' })
   }

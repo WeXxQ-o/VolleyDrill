@@ -36,8 +36,11 @@ function handleDuplicate(sessionId) {
   trainingStore.duplicateSession(sessionId)
 }
 
-function handleDelete(sessionId) {
-  trainingStore.deleteSession(sessionId)
+function handleDelete(session) {
+  if (!window.confirm(`Delete saved session "${session.title}"?`)) {
+    return
+  }
+  trainingStore.deleteSession(session.id)
 }
 </script>
 
@@ -86,7 +89,7 @@ function handleDelete(sessionId) {
             <button type="button" class="btn btn-secondary" @click="handleDuplicate(session.id)">
               Duplicate
             </button>
-            <button type="button" class="btn btn-danger" @click="handleDelete(session.id)">
+            <button type="button" class="btn btn-danger" @click="handleDelete(session)">
               Delete
             </button>
           </div>
